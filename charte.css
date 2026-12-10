@@ -1,0 +1,109 @@
+/* Charte commune des pages du module R5.Real.10.
+   Servie à https://iutinfoaix-r510.github.io/charte/charte.css ; polices dans /charte/polices/.
+   Couleurs relevées sur univ-amu.fr : bleu #1f63de, jaune #ffff85, encre #1d1d1b. */
+
+@font-face { font-family: "Space Grotesk"; src: url("polices/space-grotesk.woff2") format("woff2");
+             font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("polices/figtree.woff2") format("woff2");
+             font-weight: 400 700; font-display: swap; }
+
+:root {
+  --r5-bleu: #1f63de; --r5-bleu-fonce: #174ead; --r5-bleu-pale: #eaf1fd; --r5-jaune: #ffff85; --r5-jaune-pale: #ffffd6;
+  --r5-encre: #1d1d1b; --r5-texte: #3d3d3a; --r5-doux: #6b6b66; --r5-filet: #e2e4e8; --r5-fond: #f6f7f9;
+  --r5-vert: #0f7a4a; --r5-vert-pale: #e6f4ec; --r5-rouge: #b42318; --r5-rouge-pale: #fdecea;
+  --r5-titre: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --r5-corps: "Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r5-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* ---------- Barre de navigation commune ---------- */
+.r5-nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--r5-filet);
+          backdrop-filter: blur(6px); font-family: var(--r5-corps); }
+.r5-nav .r5-barre { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; gap: 1.6rem; height: 3.75rem; }
+.r5-marque { display: flex; align-items: center; gap: .6rem; text-decoration: none !important; color: var(--r5-encre) !important;
+             font-family: var(--r5-titre); font-weight: 700; font-size: 1.05rem; white-space: nowrap; letter-spacing: -.01em; }
+.r5-marque b { background: var(--r5-bleu); color: #fff; font-size: .8rem; padding: .3rem .45rem; line-height: 1; letter-spacing: .02em; }
+.r5-nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+.r5-nav ul a { color: var(--r5-encre); text-decoration: none; font-size: .98rem; }
+.r5-nav ul a:hover, .r5-nav ul a[aria-current] { color: var(--r5-bleu); }
+.r5-nav .r5-droite { margin-left: auto; }
+.r5-externe::after { content: "↗"; font-size: .8em; margin-left: .2em; color: var(--r5-doux); }
+@media (max-width: 860px) { .r5-nav ul { display: none; } }
+
+/* ---------- Pied de page commun ---------- */
+.r5-pied { border-top: 1px solid var(--r5-filet); margin-top: 3rem; padding: 1.6rem 1.5rem 2.5rem; font-family: var(--r5-corps);
+           font-size: .92rem; color: var(--r5-doux); }
+.r5-pied div { max-width: 76rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+.r5-pied a { color: var(--r5-doux); }
+.r5-pied a:hover { color: var(--r5-bleu); }
+
+/* ---------- Pages de documentation (syllabus, énoncés des TP) ---------- */
+body.r5-doc { margin: 0; font-family: var(--r5-corps); color: var(--r5-texte); background: #fff; line-height: 1.65;
+              font-size: 1.0625rem; -webkit-font-smoothing: antialiased; }
+.r5-doc a { color: var(--r5-bleu); text-underline-offset: .18em; }
+.r5-doc a:hover { color: var(--r5-bleu-fonce); }
+.r5-doc a:focus-visible { outline: 3px solid var(--r5-bleu); outline-offset: 2px; border-radius: 2px; }
+.r5-cadre { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 3rem; }
+.r5-cadre.sans-toc { grid-template-columns: minmax(0, 1fr); }
+.r5-texte { min-width: 0; max-width: 52rem; padding: 2.5rem 0 1rem; }
+.r5-toc { position: sticky; top: 4.75rem; align-self: start; max-height: calc(100vh - 6rem); overflow-y: auto;
+          padding: 2.6rem 0 1rem; font-size: .88rem; }
+.r5-toc p { font-family: var(--r5-titre); font-weight: 600; color: var(--r5-encre); margin: 0 0 .6rem; font-size: .82rem;
+            text-transform: uppercase; letter-spacing: .07em; }
+.r5-toc ol { list-style: none; margin: 0; padding: 0 0 0 .8rem; border-left: 1px solid var(--r5-filet); }
+.r5-toc li { margin: .35rem 0; line-height: 1.35; }
+.r5-toc a { color: var(--r5-doux); text-decoration: none; }
+.r5-toc a:hover, .r5-toc a.actif { color: var(--r5-bleu); }
+@media (max-width: 1100px) { .r5-cadre { grid-template-columns: minmax(0, 1fr); } .r5-toc { display: none; } }
+
+.r5-texte h1, .r5-texte h2, .r5-texte h3, .r5-texte h4 { font-family: var(--r5-titre); color: var(--r5-encre);
+  letter-spacing: -.02em; line-height: 1.2; scroll-margin-top: 4.75rem; }
+.r5-texte h1 { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 700; margin: .5rem 0 1.2rem; }
+.r5-texte h1 img.logo { display: block; width: auto; height: 2.6rem; margin: 0 0 1rem; }
+.r5-texte h2 { font-size: 1.65rem; font-weight: 600; margin: 3rem 0 1rem; padding-top: 1.4rem; border-top: 1px solid var(--r5-filet); }
+.r5-texte h3 { font-size: 1.28rem; font-weight: 600; margin: 2.2rem 0 .8rem; }
+.r5-texte h1 + h2, .r5-texte h1 + h3 { font-size: 1.12rem; font-weight: 500; color: var(--r5-doux); letter-spacing: 0;
+  line-height: 1.45; margin: -.4rem 0 1.6rem; padding-top: 0; border-top: 0; font-family: var(--r5-corps); }
+.r5-texte hr:has(+ h2) { display: none; }
+.r5-texte h4 { font-size: 1.08rem; font-weight: 600; margin: 1.8rem 0 .6rem; }
+.r5-texte p, .r5-texte ul, .r5-texte ol, .r5-texte dl { margin: 0 0 1rem; }
+.r5-texte li { margin: .25rem 0; }
+.r5-texte li > ul, .r5-texte li > ol { margin: .25rem 0; }
+.r5-texte strong { color: var(--r5-encre); }
+.r5-texte img { max-width: 100%; height: auto; }
+.r5-texte hr { border: 0; border-top: 1px solid var(--r5-filet); margin: 2.5rem 0; }
+
+.r5-texte code { font-family: var(--r5-mono); font-size: .86em; background: var(--r5-fond); border: 1px solid var(--r5-filet);
+                 border-radius: 4px; padding: .05em .35em; color: var(--r5-encre); }
+.r5-texte pre { font-family: var(--r5-mono); font-size: .86rem; line-height: 1.55; background: var(--r5-fond);
+                border: 1px solid var(--r5-filet); border-radius: 8px; padding: 1rem 1.15rem; overflow-x: auto; margin: 0 0 1.2rem; }
+.r5-texte pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.r5-texte div.highlighter-rouge, .r5-texte figure.highlight { margin: 0 0 1.2rem; }
+.r5-texte div.highlighter-rouge pre { margin: 0; }
+
+.r5-texte table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 1.4rem; font-size: .95rem; max-width: 100%; }
+.r5-texte th, .r5-texte td { border: 1px solid var(--r5-filet); padding: .55rem .8rem; text-align: left; vertical-align: top; }
+.r5-texte th { background: var(--r5-fond); font-family: var(--r5-titre); font-weight: 600; color: var(--r5-encre); }
+
+.r5-texte blockquote { margin: 0 0 1.3rem; padding: .9rem 1.2rem; background: var(--r5-bleu-pale); border-radius: 8px;
+                       border-left: 4px solid var(--r5-bleu); color: var(--r5-texte); }
+.r5-texte blockquote > :last-child { margin-bottom: 0; }
+.r5-texte blockquote.conseil { background: var(--r5-vert-pale); border-left-color: var(--r5-vert); }
+.r5-texte blockquote.attention { background: var(--r5-jaune-pale); border-left-color: #c9a800; }
+.r5-texte blockquote.important { background: var(--r5-rouge-pale); border-left-color: var(--r5-rouge); }
+
+.r5-texte details { border: 1px solid var(--r5-filet); border-radius: 8px; padding: .7rem 1.1rem; margin: 0 0 1.2rem; }
+.r5-texte details[open] { padding-bottom: .2rem; }
+.r5-texte summary { cursor: pointer; font-weight: 600; color: var(--r5-encre); }
+.r5-texte details[open] summary { margin-bottom: .8rem; }
+
+/* Coloration Rouge (Jekyll), sobre et lisible */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp { color: #6b7280; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kt, .highlight .kc, .highlight .ow { color: #8e2bb0; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si,
+.highlight .sx, .highlight .sr, .highlight .ss, .highlight .sc { color: #0f7a4a; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .il { color: #b45309; }
+.highlight .nf, .highlight .fm, .highlight .nb, .highlight .bp { color: var(--r5-bleu-fonce); }
+.highlight .nc, .highlight .nn, .highlight .nt, .highlight .na { color: #1d4ed8; }
+.highlight .err { color: inherit; background: none; }
+.highlight .gd { color: var(--r5-rouge); } .highlight .gi { color: #0f7a4a; }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'fr' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign titre_page = page.title | default: site.title -%}
+<title>{% if titre_page and titre_page != site.title %}{{ titre_page | strip_html }} · {% endif %}{{ site.title | default: "R5.Real.10" }}</title>
+{%- if site.description %}<meta name="description" content="{{ site.description | escape }}">{% endif %}
+<link rel="preload" href="/charte/polices/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/charte/polices/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/charte/charte.css">
+</head>
+<body class="r5-doc">
+<nav class="r5-nav" aria-label="Navigation du module">
+  <div class="r5-barre">
+    <a class="r5-marque" href="/"><b>R5.10</b>Nouveaux paradigmes de BD</a>
+    <ul>
+      <li><a href="/syllabus/">Syllabus</a></li>
+      <li><a href="/cours/">Points cours</a></li>
+      <li><a href="/#travaux">TP et projet</a></li>
+      <li><a href="/#calendrier">Calendrier</a></li>
+    </ul>
+    <ul class="r5-droite">
+      <li><a class="r5-externe" href="https://classroom50.org/">Classroom 50</a></li>
+      <li><a class="r5-externe" href="https://github.com/IUTInfoAix-R510">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="r5-cadre" id="r5-cadre">
+  <main class="r5-texte" id="r5-texte">
+{{ content }}
+  </main>
+  <aside class="r5-toc" id="r5-toc" aria-label="Sur cette page"></aside>
+</div>
+
+<footer class="r5-pied">
+  <div>
+    <span>R5.Real.10 · BUT Informatique · IUT d'Aix-Marseille</span>
+    <a href="/">Page d'accueil</a>
+    <a href="/syllabus/">Syllabus</a>
+    <a href="/cours/">Points cours</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Encadrés : la couleur suit le pictogramme de la première ligne en gras.
+  document.querySelectorAll("#r5-texte blockquote").forEach(function (b) {
+    var t = (b.querySelector("strong") || {}).textContent || "";
+    if (/💡|Conseil/.test(t)) b.classList.add("conseil");
+    else if (/⚠/.test(t)) b.classList.add("attention");
+    else if (/❗|Important/.test(t)) b.classList.add("important");
+  });
+  // Liens vers d'autres sites : petite flèche.
+  document.querySelectorAll("#r5-texte a[href^='http']").forEach(function (a) {
+    if (a.hostname !== location.hostname && !a.querySelector("img")) a.classList.add("r5-externe");
+  });
+  // Table des matières « Sur cette page » à partir des titres de niveau 2.
+  var titres = Array.prototype.filter.call(document.querySelectorAll("#r5-texte h2"), function (h) { return h.id && !(h.previousElementSibling && h.previousElementSibling.tagName === "H1"); });
+  var toc = document.getElementById("r5-toc");
+  if (titres.length < 3) { toc.remove(); document.getElementById("r5-cadre").classList.add("sans-toc"); return; }
+  var p = document.createElement("p"); p.textContent = "Sur cette page"; toc.appendChild(p);
+  var ol = document.createElement("ol");
+  var liens = titres.map(function (h) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + h.id; a.textContent = h.textContent.trim(); li.appendChild(a); ol.appendChild(li); return a;
+  });
+  toc.appendChild(ol);
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) liens.forEach(function (a) { a.classList.toggle("actif", a.getAttribute("href") === "#" + e.target.id); });
+      });
+    }, { rootMargin: "-15% 0px -75% 0px" });
+    titres.forEach(function (h) { obs.observe(h); });
+  }
+})();
+</script>
+</body>
+</html>
